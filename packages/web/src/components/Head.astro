@@ -1,6 +1,5 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro'
-import config from '../../config.mjs'
 
 const base = import.meta.env.BASE_URL.replace(/^\//, "").replace(/\/$/, "")
 
@@ -18,7 +17,9 @@ const isShare = slug === shareSlug || slug.startsWith(`${shareSlug}/`)
 const isHome = slug === "" || slug === base
 
 // Single static OpenSploit social card for all pages — no external card service.
-const ogImage = `${config.url}/social-share.png`;
+// Root-relative (matches the console homepage) so it resolves to the deployed
+// origin; an absolute config.url points at the unbuilt dev stage in production.
+const ogImage = "/social-share.png";
 ---
 
 { isHome && (
