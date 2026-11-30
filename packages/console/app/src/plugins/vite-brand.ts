@@ -28,6 +28,13 @@ const PROTECTED = [
   "opencode-desktop",
   "opencode-min",
   "opencode-poster",
+  // OpenSploit is a plugin FOR OpenCode — references to the host platform and its
+  // real config files must survive the rebrand rather than become "OpenSploit".
+  ".opencode/opencode.jsonc",
+  ".opencode/tui.json",
+  "An OpenCode plugin",
+  "top of OpenCode",
+  "through OpenCode",
 ]
 
 // ---------------------------------------------------------------------------

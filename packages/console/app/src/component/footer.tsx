@@ -28,7 +28,7 @@ export function Footer() {
     <footer data-component="footer">
       <div data-slot="cell">
         <a href={config.github.repoUrl} target="_blank">
-          {i18n.t("footer.github")} <span>[{starCount()}]</span>
+          {i18n.t("footer.github")}
         </a>
       </div>
       <div data-slot="cell">
