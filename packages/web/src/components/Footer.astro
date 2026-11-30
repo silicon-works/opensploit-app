@@ -1,15 +1,12 @@
 ---
 import config from "virtual:starlight/user-config"
-import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro"
 import { Icon } from "@astrojs/starlight/components"
 
 const { lang, editUrl, lastUpdated, entry } = Astro.locals.starlightRoute
 const template = entry.data.template
 const issueLink = Astro.locals.t("app.footer.issueLink", "Found a bug? Open an issue")
-const discordLink = Astro.locals.t("app.footer.discordLink", "Join our Discord community")
 
 const github = config.social?.find((item) => item.icon === "github")
-const discord = config.social?.find((item) => item.icon === "discord")
 ---
 
 {
@@ -27,24 +24,15 @@ const discord = config.social?.find((item) => item.icon === "discord")
           }
           {
             github && (
-              <a href={`${github.href}/issues/new`} target="_blank" rel="noopener noreferrer" class="sl-flex">
+              <a href={github.href} target="_blank" rel="noopener noreferrer" class="sl-flex">
                 <Icon name={github.icon} size="1em" />
                 {issueLink}
               </a>
             )
           }
-          {
-            discord && (
-              <a href={discord.href} target="_blank" rel="noopener noreferrer" class="sl-flex">
-                <Icon name={discord.icon} size="1em" />
-                {discordLink}
-              </a>
-            )
-          }
-          <LanguageSelect />
         </div>
         <div>
-          <p>&copy; <a target="_blank" rel="noopener noreferrer" href="https://anoma.ly">Anomaly</a></p>
+          <p>&copy; <a target="_blank" rel="noopener noreferrer" href="https://github.com/silicon-works">Silicon Works</a></p>
           <p title={Astro.locals.t("page.lastUpdated")}>
             {Astro.locals.t("page.lastUpdated")} {" "}
             {
@@ -102,15 +90,6 @@ const discord = config.social?.find((item) => item.icon === "discord")
 
   .doc p {
     color: var(--sl-color-text-dimmed);
-  }
-
-  .doc :global(starlight-lang-select) {
-    display: inline-flex;
-    margin-top: 0.5rem;
-  }
-
-  .doc :global(starlight-lang-select select) {
-    min-width: 15em;
   }
 
   @media (min-width: 30rem) {
